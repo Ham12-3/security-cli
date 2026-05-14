@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "secure-ai"
+version = "0.1.0"
+description = "Defensive AI security scanner CLI for local software projects."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "secure-ai contributors" }]
+license = { text = "MIT" }
+dependencies = [
+  "pydantic>=2.6",
+  "pyyaml>=6.0",
+  "rich>=13.7",
+  "typer>=0.12",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[project.scripts]
+secure-ai = "secure_ai.cli:app"
+
+[tool.setuptools.packages.find]
+include = ["secure_ai*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
